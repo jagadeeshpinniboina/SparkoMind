@@ -1,0 +1,808 @@
+/* SeniorDashboard.module.css - Warm Obsidian-Sage & Gold Mindful Sanctuary Theme */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 0.5rem 0 3rem;
+  color: #F8FAFC;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   1. HERO GREETING BANNER
+   ========================================================================== */
+.heroBanner {
+  background: linear-gradient(135deg, rgba(19, 32, 28, 0.95) 0%, rgba(11, 18, 16, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(16, 185, 129, 0.3);
+  border-radius: 24px;
+  padding: 2.2rem;
+  box-shadow: 
+    0 20px 45px rgba(0, 0, 0, 0.6),
+    0 0 35px rgba(16, 185, 129, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.heroBanner::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.heroContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+@media (max-width: 860px) {
+  .heroContent {
+    flex-wrap: wrap;
+  }
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.badgePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.2);
+  width: fit-content;
+}
+
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.heroTitle {
+  font-size: clamp(1.2rem, 2vw, 2.1rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 1025px) {
+  .heroTitle {
+    white-space: nowrap;
+    flex-wrap: nowrap;
+  }
+}
+
+.wavingHand {
+  display: inline-block;
+  transform-origin: 72% 78%;
+  animation: friendlyWave 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  margin-left: 8px;
+  font-size: 1.35em;
+  filter: drop-shadow(0 4px 14px rgba(16, 185, 129, 0.55));
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+  vertical-align: middle;
+}
+
+.wavingHand:hover {
+  transform: scale(1.3) rotate(16deg);
+  animation-duration: 1.2s;
+  filter: drop-shadow(0 6px 18px rgba(245, 158, 11, 0.85));
+}
+
+@keyframes friendlyWave {
+  0%   { transform: rotate(0deg) scale(1); }
+  12%  { transform: rotate(20deg) scale(1.08); }
+  24%  { transform: rotate(-12deg) scale(1.04); }
+  36%  { transform: rotate(18deg) scale(1.08); }
+  48%  { transform: rotate(-6deg) scale(1.02); }
+  60%  { transform: rotate(12deg) scale(1.05); }
+  72%  { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.heroTitleHighlight {
+  background: linear-gradient(135deg, #FEF3C7 20%, #F59E0B 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heroSubtitle {
+  font-size: 1.15rem;
+  color: #CBD5E1;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.heroRightCol {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.heroStats {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.statTag {
+  background: rgba(11, 18, 16, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 0.75rem 1.15rem;
+  min-width: 110px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: all 0.2s ease;
+}
+
+.statValue {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.statValueGold {
+  color: #FBBF24;
+}
+
+.statValueEmerald {
+  color: #10B981;
+}
+
+.statLabel {
+  font-size: 0.85rem;
+  color: #94A3B8;
+  margin-top: 0.2rem;
+  font-weight: 600;
+}
+
+/* Milestone Console: Mindful Progress + 7-Day Mindful Vitality Pulse */
+.milestoneConsole {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 768px) {
+  .milestoneConsole {
+    grid-template-columns: 1fr;
+  }
+}
+
+.progressBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.progressLabelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #E2E8F0;
+}
+
+.progressValue {
+  color: #10B981;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.6);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #10B981 0%, #F59E0B 100%);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 7-Day Mindful Vitality Tracker */
+.streakConsole {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.streakHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #E2E8F0;
+}
+
+.punchCardRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.punchDot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.dotCircle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(11, 18, 16, 0.6);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #64748B;
+  transition: all 0.2s ease;
+}
+
+.dotActive {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #10B981;
+  color: #10B981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+}
+
+.dotToday {
+  border-color: #F59E0B;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
+}
+
+.dotLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #94A3B8;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   2. ACTIVITIES SECTION (4 DEDICATED SENIOR EXERCISES)
+   ========================================================================== */
+.activitiesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sectionTitle {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.sectionSubtitle {
+  font-size: 1.1rem;
+  color: #94A3B8;
+  margin: 0;
+}
+
+/* Clean Spacious 2 Cards Per Row Activities Grid */
+.activitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .activitiesGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.activityCard {
+  background: linear-gradient(145deg, rgba(19, 32, 28, 0.95) 0%, rgba(14, 23, 20, 0.98) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 1.6rem;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.25s ease;
+}
+
+.activityCard:hover {
+  border-color: rgba(245, 158, 11, 0.5);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.7),
+    0 0 25px rgba(245, 158, 11, 0.15);
+}
+
+.cardTop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cardHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.emojiBadge {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.badgeStack {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.categoryBadge {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.ageBadge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #F59E0B;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.cardTitle {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.tagline {
+  font-size: 1.05rem;
+  color: #CBD5E1;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.skillsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.skillPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94A3B8;
+  background: rgba(11, 18, 16, 0.7);
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Level Selector Block */
+.levelSelectorBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: rgba(11, 18, 16, 0.65);
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.levelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: #94A3B8;
+}
+
+.activeLevelTitle {
+  color: #FBBF24;
+  font-weight: 700;
+}
+
+.levelPillsRow {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.levelBtn {
+  flex: 1;
+  background: rgba(19, 32, 28, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94A3B8;
+  padding: 0.45rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.levelBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+}
+
+.levelBtnActive {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.35) 0%, rgba(16, 185, 129, 0.25) 100%);
+  color: #FDE68A;
+  border: 1.5px solid #F59E0B;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+}
+
+.levelBtnLocked {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  background: rgba(11, 18, 16, 0.4) !important;
+  color: #64748B !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.levelBtnLocked:hover {
+  background: rgba(11, 18, 16, 0.4) !important;
+  color: #64748B !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  transform: none !important;
+}
+
+.lockIcon {
+  font-size: 0.75rem;
+  margin-left: 2px;
+}
+
+/* Primary Launch CTA */
+.launchBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, #F59E0B 0%, #10B981 100%);
+  color: #0B1210;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+  margin-top: auto;
+}
+
+.launchBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.55);
+}
+
+/* ==========================================================================
+   LIGHT THEME OVERRIDES (CRISP HIGH-CONTRAST SENIORS SANCTUARY)
+   ========================================================================== */
+:global([data-theme="light"]) .container {
+  color: #0F172A;
+}
+
+:global([data-theme="light"]) .heroBanner {
+  background: linear-gradient(135deg, #059669 0%, #10B981 50%, #0D9488 100%) !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  box-shadow: 0 16px 40px rgba(16, 185, 129, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+}
+
+:global([data-theme="light"]) .heroBanner .heroTitle,
+:global([data-theme="light"]) .heroBanner .heroSubtitle,
+:global([data-theme="light"]) .heroBanner .statValue {
+  color: #FFFFFF !important;
+}
+
+:global([data-theme="light"]) .heroBanner .statTag {
+  background: rgba(11, 18, 16, 0.4) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2) !important;
+}
+
+:global([data-theme="light"]) .heroBanner .statValue {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+:global([data-theme="light"]) .heroBanner .statValueGold {
+  color: #FEF08A !important;
+}
+
+:global([data-theme="light"]) .heroBanner .statLabel {
+  color: #F8FAFC !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+}
+
+:global([data-theme="light"]) .heroBanner .badgePill {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #FEF08A !important;
+}
+
+:global([data-theme="light"]) .heroBanner .wavingHand {
+  filter: drop-shadow(0 4px 14px rgba(254, 240, 138, 0.6)) !important;
+}
+
+:global([data-theme="light"]) .heroBanner .heroTitleHighlight {
+  background: linear-gradient(135deg, #FEF08A 0%, #FDE68A 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+:global([data-theme="light"]) .heroBanner .milestoneConsole {
+  background: transparent !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+:global([data-theme="light"]) .heroBanner .progressLabelRow {
+  color: #FFFFFF !important;
+}
+
+:global([data-theme="light"]) .heroBanner .progressValue {
+  color: #FEF08A !important;
+  font-weight: 800 !important;
+}
+
+:global([data-theme="light"]) .heroBanner .progressTrack {
+  background: rgba(15, 23, 42, 0.35) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+:global([data-theme="light"]) .heroBanner .streakHeader {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+:global([data-theme="light"]) .heroBanner .streakHeader span:last-child {
+  color: #FEF08A !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+:global([data-theme="light"]) .heroBanner .dotCircle {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #FFFFFF !important;
+}
+
+:global([data-theme="light"]) .heroBanner .dotActive {
+  background: #FEF3C7 !important;
+  border-color: #F59E0B !important;
+  color: #B45309 !important;
+  font-weight: 900 !important;
+}
+
+:global([data-theme="light"]) .heroBanner .dotLabel {
+  color: #F8FAFC !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+:global([data-theme="light"]) .sectionTitle {
+  color: #0F172A !important;
+}
+
+:global([data-theme="light"]) .sectionSubtitle {
+  color: #334155 !important;
+}
+
+:global([data-theme="light"]) .activityCard,
+:global([data-theme="light"]) .questCard {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06) !important;
+}
+
+:global([data-theme="light"]) .activityCard:hover,
+:global([data-theme="light"]) .questCard:hover {
+  border-color: #10B981 !important;
+  box-shadow: 0 16px 36px rgba(16, 185, 129, 0.15) !important;
+}
+
+:global([data-theme="light"]) .activityCard .cardTitle,
+:global([data-theme="light"]) .cardTitle {
+  color: #0F172A !important;
+}
+
+:global([data-theme="light"]) .activityCard .tagline,
+:global([data-theme="light"]) .tagline {
+  color: #334155 !important;
+}
+
+:global([data-theme="light"]) .categoryBadge {
+  background: #D1FAE5 !important;
+  border-color: #6EE7B7 !important;
+  color: #065F46 !important;
+  font-weight: 800 !important;
+}
+
+:global([data-theme="light"]) .ageBadge {
+  background: #FEF3C7 !important;
+  border-color: #FCD34D !important;
+  color: #92400E !important;
+  font-weight: 800 !important;
+}
+
+:global([data-theme="light"]) .skillPill {
+  background: #F1F5F9 !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #1E293B !important;
+  font-weight: 600 !important;
+}
+
+:global([data-theme="light"]) .levelSelectorBlock {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+:global([data-theme="light"]) .levelHeader {
+  color: #475569 !important;
+  font-weight: 700 !important;
+}
+
+:global([data-theme="light"]) .activeLevelTitle {
+  color: #D97706 !important;
+  font-weight: 800 !important;
+}
+
+:global([data-theme="light"]) .missionTierBar {
+  background: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
+:global([data-theme="light"]) .tierTitleGroup {
+  color: #475569 !important;
+}
+
+:global([data-theme="light"]) .tierCurrentTitle {
+  color: #0F172A !important;
+}
+
+:global([data-theme="light"]) .tierClearedBadge {
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+  border: 1px solid #F59E0B !important;
+  font-weight: 700 !important;
+}
+
+:global([data-theme="light"]) .levelBtn {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #1E293B !important;
+  font-weight: 700 !important;
+}
+
+:global([data-theme="light"]) .levelBtn:hover:not(:disabled) {
+  background: #E2E8F0 !important;
+  border-color: #94A3B8 !important;
+}
+
+:global([data-theme="light"]) .levelBtnLocked {
+  background: #F1F5F9 !important;
+  border-color: #E2E8F0 !important;
+  color: #94A3B8 !important;
+}
+
+:global([data-theme="light"]) .levelBtnActive {
+  background: #D1FAE5 !important;
+  color: #065F46 !important;
+  border: 1.5px solid #059669 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3) !important;
+}
+
+:global([data-theme="light"]) .milestoneConsole {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
